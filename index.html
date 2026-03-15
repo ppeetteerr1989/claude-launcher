@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude</title>
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0f;
+      color: #e8e4dc;
+      font-family: 'Georgia', serif;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .icon {
+      font-size: 64px;
+      background: linear-gradient(135deg, #7c6ee0, #c8a96e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(0.95); }
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: #7a7a8c;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <div class="icon">✦</div>
+  <p>Spouštím Claude…</p>
+  <script>
+    // Po instalaci jako PWA přesměruj na claude.ai
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    window.location.replace('https://claude.ai');
+  </script>
+</body>
+</html>
